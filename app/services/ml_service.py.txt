@@ -1,0 +1,66 @@
+import pandas as pd
+import joblib
+
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+
+from app.ml.preprocess import Preprocessor
+
+class MLService:
+
+    def __init__(self):
+
+        self.model = RandomForestClassifier()
+        self.preprocessor = Preprocessor()
+
+        self.cat_cols = [
+            'gender',
+            'married',
+            'dependents',
+            'education',
+            'self_employed',
+            'property_area'
+        ]
+
+    def train(self, df):
+
+        df['loan_status'] = df['loan_status'].map({
+            'Y': 1,
+            'N': 0
+        })
+
+        X = df.drop(['id', 'loan_status'], axis=1)
+        y = df['loan_status']
+
+        X = self.preprocessor.encode(
+            X,
+            self.cat_cols,
+            fit=True
+        )
+
+        X_train, X_test, y_train, y_test = train_test_split(
+            X,
+            y,
+            test_size=0.2
+        )
+
+        self.model.fit(X_train, y_train)
+
+        accuracy = self.model.score(X_test, y_test)
+
+        joblib.dump(self.model, "app/ml/model.pkl")
+
+        return accuracy
+
+    def predict(self, data):
+
+        df = pd.DataFrame([data])
+
+        df = self.preprocessor.encode(
+            df,
+            self.cat_cols
+        )
+
+        prediction = self.model.predict(df)[0]
+
+        return int(prediction)

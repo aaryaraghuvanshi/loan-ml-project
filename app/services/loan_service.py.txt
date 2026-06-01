@@ -1,0 +1,30 @@
+from sqlalchemy.orm import Session
+from app.models.loan_model import Loan
+
+class LoanService:
+
+    def create_loan(self, db: Session, data):
+
+        loan = Loan(**data)
+
+        db.add(loan)
+        db.commit()
+        db.refresh(loan)
+
+        return loan
+
+    def get_loan(self, db: Session, loan_id):
+
+        return db.query(Loan).filter(
+            Loan.id == loan_id
+        ).first()
+
+    def delete_loan(self, db: Session, loan_id):
+
+        loan = self.get_loan(db, loan_id)
+
+        if loan:
+            db.delete(loan)
+            db.commit()
+
+        return loan

@@ -1,0 +1,9 @@
+Gender,Married,Education,Self_Employed,ApplicantIncome,LoanAmount,Credit_History,Property_Area,Loan_Status
+Male,Yes,Graduate,No,5000,150,1,Urban,Y
+Male,Yes,Graduate,No,3000,100,1,Rural,Y
+Female,No,Graduate,No,2000,80,1,Urban,Y
+Male,Yes,Not Graduate,Yes,1500,120,0,Rural,N
+Female,No,Graduate,Yes,2500,140,0,Semiurban,N
+Male,Yes,Graduate,No,6000,200,1,Urban,Y
+Female,No,Not Graduate,No,1200,90,0,Rural,N
+Male,Yes,Graduate,Yes,7000,220,1,Semiurban,Y

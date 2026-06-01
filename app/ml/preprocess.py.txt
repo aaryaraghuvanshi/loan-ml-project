@@ -1,0 +1,20 @@
+from sklearn.preprocessing import LabelEncoder
+
+class Preprocessor:
+
+    def __init__(self):
+        self.encoders = {}
+
+    def encode(self, df, columns, fit=False):
+
+        for col in columns:
+
+            if fit:
+                le = LabelEncoder()
+                df[col] = le.fit_transform(df[col])
+                self.encoders[col] = le
+
+            else:
+                df[col] = self.encoders[col].transform(df[col])
+
+        return df
